@@ -1,0 +1,33 @@
+{
+ "title": "3편 · 그 숫자를 성능이라 부르면 생기는 일 | 인슈어테크 #2 실전",
+ "number": "03",
+ "series": "AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:metric/precision",
+  "lab:metric/recall",
+  "lab:metric/accuracy",
+  "lab:concept/confidence-interval",
+  "lab:metric/auc"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/insurtech__case_classification_model_02/3_problems_fixes.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 3편 · 그 숫자를 성능이라 부르면 생기는 일 | 인슈어테크 #2 실전. AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전, v1.1."
+}

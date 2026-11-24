@@ -1,0 +1,33 @@
+{
+ "title": "4편 · 그 모델, HTML에 그대로 넣어도 될까 | 인슈어테크 #2 실전",
+ "number": "05",
+ "series": "AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:method/standardization",
+  "lab:concept/training-development",
+  "lab:concept/prompt",
+  "lab:concept/cross-validation",
+  "lab:concept/one-hot"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/insurtech__case_classification_model_02/4_html_deploy.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 4편 · 그 모델, HTML에 그대로 넣어도 될까 | 인슈어테크 #2 실전. AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전, v1.1."
+}
