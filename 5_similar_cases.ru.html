@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "5_similar_cases.html", "en": "5_similar_cases.en.html", "zh": "5_similar_cases.zh.html", "ja": "5_similar_cases.ja.html", "uz": "5_similar_cases.uz.html", "ru": "5_similar_cases.ru.html", "vi": "5_similar_cases.vi.html"}, "cur": "ru", "auto": true, "key": "insurtech_case_classific_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it2_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Эта языковая версия ещё готовится ('+l+'). Показываем корейскую версию.'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Файл языковой версии не найден: '+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Часть 5 · Редкие события встречаются повсюду | Инсуртех #2 практика</title>
+<meta name="description" content="ИИ (искусственный интеллект) x Бизнес #1 Insurtech_02_Классификация_практика, часть 5. Мошенничество с картами · скрининг рака молочной железы · отказы дисков · страховое мошенничество. Одна и та же структура, одни и те же ловушки, практические стратегии решения и три приоритета.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+
+.task{border:1px solid var(--line);border-left:4px solid var(--data);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;display:grid;gap:8px}
+.task .tt{font-family:var(--f-pixel);font-size:.8rem;color:var(--data)}
+.task ul{margin:0;padding-left:1.2em}
+.answer{border:2px dashed var(--accent);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;background:var(--surface)}
+.answer .tt{font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--sunken)}
+.chips span.ban{border-color:var(--risk);color:var(--risk);background:var(--risk-bg)}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Часть 5 · Редкие события встречаются повсюду | Инсуртех #2 практика">
+<meta name="dc.title" content="Часть 5 · Редкие события встречаются повсюду | Инсуртех #2 практика">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI(искусственный интеллект) x бизнес #1 Insurtech_02_классификация_практика">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="5_similar_cases.html"><link rel="alternate" hreflang="en" href="5_similar_cases.en.html"><link rel="alternate" hreflang="zh-CN" href="5_similar_cases.zh.html"><link rel="alternate" hreflang="ja" href="5_similar_cases.ja.html"><link rel="alternate" hreflang="uz" href="5_similar_cases.uz.html"><link rel="alternate" hreflang="ru" href="5_similar_cases.ru.html"><link rel="alternate" hreflang="vi" href="5_similar_cases.vi.html"><link rel="alternate" hreflang="x-default" href="5_similar_cases.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Инсуртех #2 практика<b>· 5</b></a><div class="links"><a href="#task">Задание</a><a href="#cases">Четыре случая</a><a href="#same">Одна структура</a><a href="#ppv">Базовая частота и точность</a><a href="#priority">Приоритеты</a><a href="#answer">Шаблон ответа</a><a href="#check">Проверочные вопросы</a><a href="#practice">Код</a><a href="#prompt">Промпт</a><a href="#glossary">Словарь</a><a href="answers.html#a5">Эталон для преподавателей</a></div><select id="lang-sel" aria-label="Выбор языка" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><div class="series" aria-label="Список глав серии"><a href="1_kfold_cv.html" class="">1 5-fold проверка</a><a href="2_conditional_accuracy.html" class="">2 Точность только по выплатившим</a><a href="3_problems_fixes.html" class="">3 Проблемы · исправления</a><a href="4_html_deploy.html" class="">4 Развёртывание в HTML</a><a href="5_similar_cases.html" class="on" aria-current="page">5 Похожие случаи</a></div><p class="kicker">ЭПИЗОД 5 · задание 5 · итоговая часть · Similar rare-event cases</p>
+<h1>Редкие события встречаются повсюду</h1><p class="lead">Задание 5 требует найти реальные случаи с <b>такой же структурой, как в этих данных — дисбаланс классов + поиск редких событий</b>. Мошенничество с картами, скрининг рака груди, отказы жёстких дисков, страховое мошенничество. Области разные, но везде задача «найти редкое», поэтому ловушки и стратегии решения повторяются. В этой части четыре случая собраны с источниками, точность посчитана через базовую частоту, и выбраны три приоритета стратегии для этого задания.</p><div class="chat"><div class="say bomi"><div class="av" data-face="curious" aria-hidden="true"><img src="assets/av_bomi_curious.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Ассистент</b><p>Я думал, что поиск редкого — проблема только нашей страховой компании.</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Доктор<span class="npc" title="NPC">NPC</span></b><p>(поднимает ладонь) …Банки, больницы и дата-центры задают тот же вопрос. Только их цифры проверяйте по источникам сами.</p></div></div><div class="say fly"><div class="av" data-face="idea" aria-hidden="true"><img src="assets/av_fly_idea.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Исследователь-дрозофила</b><p>Если уж редкое, у меня тоже есть что сказать. Бананы на фруктовом рынке найти легко, а один испорченный банан — трудно.</p></div></div></div><p class="byline">Текст · Ан Сансун (генеральный директор M-Robo) · ИИ x бизнес #1 Страховые технологии_02_классификация_практика</p><div class="guide"><span style="--c:var(--c-claim)">Положительный (редкое событие)</span><span style="--c:var(--c-no)">Отрицательный</span><span style="--c:var(--c-3)">Это задание</span></div></div></header><section class="part" id="task"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">0</div><h2>Задание 5<span class="en">Assignment 5</span></h2><p>Сначала проверим, что нужно сдать.</p></div><div class="body"><div class="task"><span class="tt">ASSIGNMENT · задание 5</span><h3>Найти похожие случаи и описать причину и стратегию решения</h3><div class=chips><span class="">не менее 2 случаев</span><span class="">указание источников обязательно</span></div><ul><li>Найдите не менее двух реальных случаев из промышленности или науки с дисбалансом классов и поиском редких событий (обнаружение мошенничества, аномальные операции, медицинская диагностика, поломки оборудования, прогноз оттока и т.п.)</li><li>По каждому случаю: (a) краткое описание и источник, (b) чем структурно похож на эти данные, (c) почему возникает такая проблема, (d) стратегия решения, используемая на практике</li><li>В конце — не более трёх стратегий решения, которые можно применить к данным этого задания</li></ul></div></div></div></section><section class="part" id="cases"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">1</div><h2>Четыре случая<span class="en">Four cases</span></h2><p>(a) Описание · источник (b) Сходство (c) Причина (d) Стратегия решения.</p></div><div class="body"><div class="cols"><div class="card"><span class="label" style="font-size:.72rem;color:var(--muted);letter-spacing:.06em">Финансы · обнаружение мошенничества с картами</span><h3>Данные о мошеннических операциях по европейским картам (группа ULB Machine Learning)</h3>
+<div class="stat"><div><span class="l">Доля мошенничества</span><span class="v">0,172% (492 из 284 807)</span></div></div>
+<p><b>(a) Резюме</b> Открытые данные: 284 807 операций держателей карт в Европе за два дня сентября 2013 года, из них 492 мошеннические. Описание самих данных прямо советует оценивать не точность, а площадь под PR-кривой (AUPRC) из-за сильного дисбаланса.</p><p><b>(b) Сходство</b> Положительных меньше 1%, поэтому если назвать все операции «обычными», точность будет 99,8%. Это та же ловушка базовой линии, что в наших данных (выплат 1,46%, если всех назвать «нет», — 98,5%).</p><p><b>(c) Почему возникает</b> Мошенничество по природе редко, а мошенники действуют так, чтобы выглядеть как обычные клиенты. Метка «мошенничество» ставится только после расследования, поэтому данных мало и они приходят поздно.</p><p><b>(d) Стратегия</b> Оценка по метрикам для положительного класса, например AUPRC, и работа с оповещениями: человек проверяет только операции с высокими баллами. Группа, предоставившая данные (Dal Pozzolo и др., 2015), изучала калибровку вероятностей после андерсэмплинга, но <b>в этом задании данные трансформировать нельзя</b>, поэтому мы используем только веса и порог.</p>
+<div><b>Источники</b><ul class="cap" style="margin:4px 0 0"><li><a href="https://paperswithcode.com/dataset/kaggle-credit-card-fraud-dataset">Описание Credit Card Fraud Detection (сводка Papers with Code, оригинал Kaggle mlg-ulb)</a></li><li><a href="https://ieeexplore.ieee.org/document/7376606">Dal Pozzolo и др. (2015), Calibrating Probability with Undersampling for Unbalanced Classification, IEEE SSCI</a></li></ul></div><p class="note">Чувствительность 0,80 и специфичность 0,95 для расчёта точности — принятые для объяснения допущения, а не значения из источника.</p></div><div class="card"><span class="label" style="font-size:.72rem;color:var(--muted);letter-spacing:.06em">Медицина · скрининг рака молочной железы</span><h3>Стандарты эффективности цифрового маммографического скрининга в США (BCSC, Lehman и др., 2017)</h3>
+<div class="stat"><div><span class="l">Частота обнаружения рака</span><span class="v">5,1 на 1 000</span></div></div>
+<p><b>(a) Резюме</b> Консорциум мониторинга рака молочной железы США (BCSC) проанализировал 1 682 504 цифровых маммографии за 2007–2013 годы. Чувствительность 86,9%, специфичность 88,9%, доля направлений на повторное обследование 11,6%, но доля настоящего рака среди направленных (PPV1) — всего 4,4%.</p><p><b>(b) Общее</b> Даже если чувствительность и специфичность находятся на уровне высоких 80%, при базовой доле около 0,5% большинство тревог оказываются ложными. Картина почти такая же, как у нашей логистической модели (TPR 0,72, TNR 0,80, точность предсказания около 5%).</p><p><b>(c) Почему возникает</b> Большинство людей на скрининге здоровы, поэтому разница в специфичности всего в 1 п.п. превращается в тысячи лишних повторных осмотров. Пропуск может стоить жизни, а ложная тревога — страха и затрат, поэтому цены двух ошибок совершенно различны.</p><p><b>(d) Стратегия</b> Не одна точность, а <b>вместе</b> чувствительность, специфичность, доля повторных направлений и PPV как ориентиры управления, а ложные тревоги отсеиваются дополнительным, вторым этапом проверки.</p>
+<div><b>Источники</b><ul class="cap" style="margin:4px 0 0"><li><a href="https://cmr.unc.edu/publication/national-performance-benchmarks-for-modern-screening-digital-mammography-update-from-the-breast-cancer-surveillance-consortium-2/">Lehman и др. (2017), National Performance Benchmarks for Modern Screening Digital Mammography, Radiology (PMID 27918707), сводка аннотации</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5992890">Lee и др. (2017), Mammography Performance Benchmarks in an Era of Value-based Care, Radiology 284(2)</a></li></ul></div><p class="note">Базовая частота 0,0059 оценена как 5,1/1000 ÷ чувствительность 0,869. Расчёт PPV 4,4% с этим значением совпадает с PPV1 4,4% из статьи.</p></div><div class="card"><span class="label" style="font-size:.72rem;color:var(--muted);letter-spacing:.06em">Оборудование · прогноз отказов жёстких дисков</span><h3>Статистика отказов жёстких дисков Backblaze и предупреждения SMART</h3>
+<div class="stat"><div><span class="l">Годовая частота отказов</span><span class="v">1,36% (2025 год, около 340 тыс. дисков)</span></div></div>
+<p><b>(a) Описание</b> Компания облачного хранения Backblaze ежегодно публикует статистику отказов своих жёстких дисков. Годовая частота отказов в 2025 году — 1,36%. В анализе 2016 года, если считать предупреждением любое ненулевое значение из пяти показателей SMART, тревога срабатывала у 76,7% отказавших дисков и у 4,2% исправных.</p><p><b>(b) Сходство</b> Частота отказов почти такая же, как доля выплат у нас (1,46%). Одно правило «предупреждение» ловит три четверти отказов, но среди предупреждений реальный отказ — примерно один из пяти.</p><p><b>(c) Почему так происходит</b> Большинство дисков не выходит из строя, а 23,3% дисков перед отказом вообще не подают сигналов. Даже когда сигнал есть, это накопленное за долгое время значение, и оно не говорит, «когда» именно диск откажет.</p><p><b>(d) Стратегия решения</b> Не принимать решение по одному показателю, а работать в два этапа: дополнительно проверять только диски, на которые выданы предупреждения. Сравнивайте стоимость отказа (восстановление данных) со стоимостью замены и на этом основании выбирайте базовую границу.</p>
+<div><b>Источники</b><ul class="cap" style="margin:4px 0 0"><li><a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/">Backblaze Drive Stats for 2025</a></li><li><a href="https://www.backblaze.com/blog/?p=67631">Backblaze (2016), What SMART Stats Tell Us About Hard Drives</a></li></ul></div><p class="note">Базовая частота (2025 год) и чувствительность/специфичность (анализ SMART 2016 года) — демонстрационные значения, составленные из цифр разных лет.</p></div><div class="card"><span class="label" style="font-size:.72rem;color:var(--muted);letter-spacing:.06em">Страхование · Выявление страхового мошенничества</span><h3>Оценка масштаба страхового мошенничества в США (Coalition Against Insurance Fraud, 2022)</h3>
+<div class="stat"><div><span class="l">Мошенничество в имущественном страховании</span><span class="v">около 10% убытков</span></div></div>
+<p><b>(a) 요약</b> 미국 보험사기방지연합(CAIF)은 2022년 보고서에서 미국 보험 사기 비용을 연 3,086억 달러로 추정했습니다. 손해보험(P&C)은 손실의 약 10%를 사기로 보는데, 이 비율은 1980년 손해사정 연구에서 나온 오래된 값이라고 보고서가 직접 밝힙니다.</p><p><b>(b) Что общего</b> Та же страховая работа и те же данные о «заявлениях». Однако мошенничество — лишь часть заявлений, поэтому структура ещё реже нашей задачи, а метки зависят от результатов расследования.</p><p><b>(c) Почему так</b> Мошенничество можно подтвердить только расследованием, поэтому метки запаздывают, а нерасследованные заявления остаются «обычными». Сама реальная доля — оценка, поэтому базовую частоту нельзя знать точно.</p><p><b>(d) Стратегия решения</b> Модель выбирает объекты для расследования (передача в специальную группу), а работа ведётся по верхним k% в пределах возможностей следователей. Поскольку базовая частота неопределённа, точность рассчитывается для нескольких предположений.</p>
+<div><b>Источники</b><ul class="cap" style="margin:4px 0 0"><li><a href="https://insurancefraud.org/wp-content/uploads/The-Impact-of-Insurance-Fraud-on-the-U.S.-Economy-Report-2022-8.26.2022.pdf">Coalition Against Insurance Fraud (2022), The Impact of Insurance Fraud on the U.S. Economy</a></li></ul></div><p class="note">Базовая частота 10% — оценка по сумме, чувствительность 0,80 и специфичность 0,95 — демонстрационные допущения.</p></div></div><p class="cap">Цифры — значения из соответствующих источников. В отчёте откройте источники, проверьте их и изложите своими словами.</p></div></div></section><section class="part" id="same"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">2</div><h2>Что общего в структуре<span class="en">Same structure</span></h2><p>Редкий положительный класс, дорогой пропуск, много ложных срабатываний, ловушка точности.</p></div><div class="body"><div class="canvas-box"><canvas id="rate-cv" aria-label="Столбцы доли положительных по случаям (логарифмическая шкала)"></canvas><div class="tip" id="rate-tip" hidden></div></div>
+<p class="cap">По горизонтальной оси логарифмическая шкала: каждый шаг вправо — в 10 раз больше.</p>
+<div class="tblwrap"><table><thead><tr><th>Случай</th><th class="r">Доля положительных</th><th>Пропуск (FN)</th><th>Ложная тревога (FP)</th><th>Ловушка точности</th></tr></thead><tbody>
+<tr class="hl"><td>Эта задача: заявления по страхованию путешествий</td><td class="r">1.46%</td><td>Резерв на выплату · пропуск подозрительного мошенничества</td><td>Нагрузка на дополнительную проверку</td><td>Если все «нет» — 98,54%</td></tr><tr><td>Данные о мошеннических операциях по европейским картам (группа ULB Machine Learning)</td><td class="r">0,172% (492 из 284 807)</td><td>Денежные потери от мошенничества</td><td>Блокировка карт добросовестных клиентов · неудобства</td><td>Если все норма — точность 99,8%</td></tr><tr><td>Стандарты эффективности цифрового маммографического скрининга в США (BCSC, Lehman и др., 2017)</td><td class="r">5,1 на 1 000</td><td>Задержка диагноза рака</td><td>Ненужные повторные обследования · тревога</td><td>Если все норма — точность 99,4%</td></tr><tr><td>Статистика отказов жёстких дисков Backblaze и предупреждения SMART</td><td class="r">1,36% (2025 год, около 340 тыс. дисков)</td><td>Потеря данных · стоимость восстановления</td><td>Преждевременная замена исправных дисков</td><td>Если все норма — точность 98,6%</td></tr><tr><td>Оценка масштаба страхового мошенничества в США (Coalition Against Insurance Fraud, 2022)</td><td class="r">около 10% убытков</td><td>Выплаты по мошенническим заявкам</td><td>Проверка добросовестных клиентов · задержка выплат</td><td>Если все норма — точность 90%</td></tr></tbody></table></div></div></div></section><section class="part" id="ppv"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">3</div><h2>Базовая частота определяет точность<span class="en">Base rate and precision</span></h2><p>Теорема Байеса: PPV = чувствительность·базовая частота ÷ (чувствительность·базовая частота + (1 − специфичность)·(1 − базовая частота)).</p></div><div class="body"><p>Даже при одинаковых чувствительности и специфичности <b>низкая базовая частота (доля положительных)</b> снижает точность. Базовые частоты в кнопках примеров — значения из источников (или оценённые по ним). Чувствительность и специфичность взяты из источников только для скрининга рака молочной железы и отказов дисков; для карточного и страхового мошенничества это <b>допущения</b> (0,80 и 0,95) для сравнения.</p>
+<div class="btns" role="group" aria-label="Загрузить пример"><button class="btn small" data-pv="0.01464" data-se="0.7184" data-sp="0.7992">Эта задача (логистическая, 5-Fold)</button><button class="btn small" data-pv="0.00172" data-se="0.8" data-sp="0.95">Мошенничество с картами</button><button class="btn small" data-pv="0.0059" data-se="0.869" data-sp="0.889">Скрининг рака молочной железы</button><button class="btn small" data-pv="0.0136" data-se="0.767" data-sp="0.958">Отказ дисков</button><button class="btn small" data-pv="0.1" data-se="0.8" data-sp="0.95">Страховое мошенничество</button></div>
+<div class="cols"><div class="dial"><label for="pv">Базовая доля <output id="pvv"></output></label><input type="range" id="pv" min="0" max="1000" value="500"></div>
+<div class="dial"><label for="se">Чувствительность (полнота) <output id="sev"></output></label><input type="range" id="se" min="1" max="100" value="72"></div>
+<div class="dial"><label for="sp">Специфичность <output id="spv"></output></label><input type="range" id="sp" min="50" max="1000" value="799"></div></div>
+<div class="stat"><div><span class="l">Точность (PPV)</span><span class="v" id="o-ppv"></span></div><div><span class="l">Положительных из 10 000</span><span class="v" id="o-pos"></span></div><div><span class="l">Найденные положительные</span><span class="v" id="o-tp"></span></div><div><span class="l">Ложные срабатывания</span><span class="v" id="o-fp"></span></div><div><span class="l">Точность</span><span class="v" id="o-acc"></span></div></div>
+<div class="canvas-box"><canvas id="grid-cv" aria-label="Точки, показывающие на 10 000 случаев положительные, найденные положительные и ложные срабатывания"></canvas></div>
+<p class="cap" id="grid-cap" aria-live="polite"></p></div></div></section><section class="part" id="priority"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">4</div><h2>Топ-3 стратегии для этой задачи<span class="en">Top-3 strategies</span></h2><p>Из стратегий, повторяющихся в примерах, — те, что применимы к этим данным без аугментации.</p></div><div class="body"><div class="cols"><div class="card"><span class="label" style="font-size:.72rem;color:var(--accent)">Приоритет 1</span><h3>Задать порог через стоимость</h3><p>Определите соотношение стоимости пропущенного заявления и ложной тревоги, а порог выбирайте только по CV-вероятностям на обучающих данных (вложенный CV из части 3). Тестовые данные смотрите один раз в конце.</p><p class="cap"><b>Проверяемые показатели</b> полнота (TPR) · специфичность (TNR) · доля срабатываний</p><p class="cap"><b>Основание из примеров</b> Скрининг рака молочной железы контролирует чувствительность и долю повторных обследований вместе.</p></div><div class="card"><span class="label" style="font-size:.72rem;color:var(--accent)">Приоритет 2</span><h3>Отчитываться через PR-AUC и recall@k вместо точности</h3><p>По каждому фолду 5-Fold отчитывайтесь о полноте, точности, F1, ROC-AUC и PR-AUC как среднее ± стандартное отклонение. Обязательно указывайте рядом базовую линию (все «нет» — 98,5%).</p><p class="cap"><b>Контрольные показатели</b> PR-AUC 0,074 (при базовой частоте 0,015) · recall@20% 0,70</p><p class="cap"><b>Основание из примеров</b> Описание данных по картам рекомендует AUPRC.</p></div><div class="card"><span class="label" style="font-size:.72rem;color:var(--accent)">Приоритет 3</span><h3>Двухэтапная работа: человек проверяет только верхние k% по баллу</h3><p>Модель используется не для «отказа», а только для выбора объектов на проверку. Определите k%, которое выдержат проверяющие, и смотрите долю реальных заявлений внутри него.</p><p class="cap"><b>Проверяемые показатели</b> recall@k · доля реальных заявлений на одну проверку</p><p class="cap"><b>Основание из примеров</b> Расследование после предупреждения Backblaze и назначение специальной группы страховщика — та же структура.</p></div></div><p class="note">Ни одна из трёх стратегий не увеличивает данные. В литературе иногда рассматривают оверсэмплинг и SMOTE, но в этой задаче аугментация запрещена, поэтому решаем через обучение с учётом стоимости, порог и способ оценки.</p></div></div></section><section class="part" id="answer"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">5</div><h2>Шаблон ответа для отчёта<span class="en">Answer template</span></h2><p>Источники откройте и проверьте сами, а резюме напишите своими словами.</p></div><div class="body"><div class="answer"><span class="tt">✎ Шаблон ответа в отчёте</span><p><b>Таблица примеров.</b> Для каждого из «четырёх примеров» выше оформите пункты (a)–(d) в одну строку таблицы и укажите источник.</p>
+<p><b>Пример описания общей структуры.</b> «Во всех четырёх примерах положительные редки — доля от 0,17% до 10%, цена пропущенного положительного и ложной тревоги различается, и модель, всегда отвечающая «негативно», получает высокую точность. В этой задаче (заявления 1,46%) так же: если все заявления отметить как «не заявлено», точность составит 98,54%, а полнота — 0.</p>
+<p><b>Приоритеты.</b> 1) Задать порог через стоимость · 2) Отчитываться через PR-AUC и recall@k вместо точности · 3) Двухэтапная работа: человек проверяет только верхние k% по баллу</p>
+<p><b>Литература</b></p><ul class="cap" style="overflow-wrap:anywhere"><li>Описание данных Credit Card Fraud Detection (сводка Papers with Code, исходные данные Kaggle mlg-ulb) — <a href="https://paperswithcode.com/dataset/kaggle-credit-card-fraud-dataset">https://paperswithcode.com/dataset/kaggle-credit-card-fraud-dataset</a></li><li>Dal Pozzolo и др. (2015), Calibrating Probability with Undersampling for Unbalanced Classification, IEEE SSCI — <a href="https://ieeexplore.ieee.org/document/7376606">https://ieeexplore.ieee.org/document/7376606</a></li><li>Lehman и др. (2017), National Performance Benchmarks for Modern Screening Digital Mammography, Radiology (PMID 27918707), сводка аннотации — <a href="https://cmr.unc.edu/publication/national-performance-benchmarks-for-modern-screening-digital-mammography-update-from-the-breast-cancer-surveillance-consortium-2/">https://cmr.unc.edu/publication/national-performance-benchmarks-for-modern-screening-digital-mammography-update-from-the-breast-cancer-surveillance-consortium-2/</a></li><li>Lee и др. (2017), Mammography Performance Benchmarks in an Era of Value-based Care, Radiology 284(2) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5992890">https://pmc.ncbi.nlm.nih.gov/articles/PMC5992890</a></li><li>Backblaze Drive Stats for 2025 — <a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/">https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/</a></li><li>Backblaze (2016), What SMART Stats Tell Us About Hard Drives — <a href="https://www.backblaze.com/blog/?p=67631">https://www.backblaze.com/blog/?p=67631</a></li><li>Coalition Against Insurance Fraud (2022), The Impact of Insurance Fraud on the U.S. Economy — <a href="https://insurancefraud.org/wp-content/uploads/The-Impact-of-Insurance-Fraud-on-the-U.S.-Economy-Report-2022-8.26.2022.pdf">https://insurancefraud.org/wp-content/uploads/The-Impact-of-Insurance-Fraud-on-the-U.S.-Economy-Report-2022-8.26.2022.pdf</a></li></ul></div></div></div></section><section class="part" id="check"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">6</div><h2>Контрольные вопросы<span class="en">Check</span></h2><p>Выберите ответ, и появится разбор.</p></div><div class="body"><div class="q" id="q5-1" data-ok="1" data-ex="건강한 사람 99.4% × 거짓 경보율 11.1%가 암 환자 0.6% × 86.9%보다 훨씬 큽니다. 우리 데이터의 정밀도 5%도 같은 이유입니다."><p class="qt">Вопрос 1. У скрининга рака молочной железы чувствительность 86,9%, специфичность 88,9%, но среди направленных на повторное обследование настоящий рак лишь у 4,4%. Главная причина?</p><div class="opts"><button data-i="0" data-why="성능 기준을 충족한 평균값입니다. 문제는 사람이 아니라 기저율입니다.">Врачи недостаточно опытны</button><button data-i="1">Среди обследуемых рак очень редок (базовая частота около 0,6%)</button><button data-i="2" data-why="검진 168만 건이 넘는 큰 연구입니다.">Выборка слишком мала</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q5-2" data-ok="2" data-ex="과제 규칙상 증강(SMOTE · 오버샘플링 · 합성 · 복제)은 금지입니다. 사례 논문이 샘플링을 썼더라도 우리는 가중치와 임계값만 씁니다."><p class="qt">Вопрос 2. Что НЕ может быть стратегией в этой задаче?</p><div class="opts"><button data-i="0" data-why="가중치는 데이터를 바꾸지 않으므로 허용됩니다.">class_weight='balanced'</button><button data-i="1" data-why="과제가 허용하는 방법입니다.">Подбор порога по CV-вероятностям обучающих данных</button><button data-i="2">Создать строки заявлений через SMOTE и выровнять до 50:50</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q5-3" data-ok="0" data-ex="0.767×0.0136 ÷ (0.767×0.0136 + 0.042×0.9864) ≈ 0.20. 위 계산기에서 ‘디스크 고장’ 버튼을 눌러 확인해 보세요."><p class="qt">Q3. Частота отказов дисков (1,36%) близка к доле заявок в нашем случае (1,46%). Если правило тревоги имеет чувствительность 0,767 и специфичность 0,958, то среди тревог фактических отказов примерно сколько?</p><div class="opts"><button data-i="0">Около 20%</button><button data-i="1" data-why="77%는 민감도(고장 중 경고 비율)입니다. 방향이 반대입니다.">Около 77%</button><button data-i="2" data-why="96%는 특이도입니다.">Около 96%</button></div><p class="fb" aria-live="polite"></p></div></div></div></section><section class="part" id="practice"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">7</div><h2>Применение на практике<span class="en">From page to Colab</span></h2><p>Код сравнительных расчётов по случаям.</p></div><div class="body"><p>e5.py считает точность и цифры на 10 000 случаев по трём регуляторам: базовой частоте, чувствительности и специфичности. f5.py сразу вычисляет точность для всей таблицы случаев.</p><div class="codebox"><div class="tabs" role="tablist"><button role="tab" data-src="src-e5" data-info="초보용 · 다이얼: PREVALENCE, SENSITIVITY, SPECIFICITY">e5.py</button><button role="tab" data-src="src-f5" data-info="정식 코드 · 데이터 파일 필요 없음">f5.py</button></div><div class="tools"><span></span><button class="btn small" data-act="copy">Копировать</button><button class="btn small" data-act="py">Скачать .py</button><button class="btn small" data-act="nb">Скачать .ipynb</button></div><pre><code></code></pre></div><script type="text/plain" id="src-e5" data-file="e5.py" data-formal="0">
+# ИИ x Бизнес #1 Иншуртех_02_Классификация_на_практике · Часть 5, код для начинающих (e5.py)
+# Текст · Ан Сансун (генеральный директор M-Robo) · CC BY-NC 4.0
+# Правила: без def · for · lambda · отступов. Меняйте только несколько строк [Настройки] вверху и запускайте снова.
+
+# [настройки] базовая частота (доля положительных) · чувствительность · специфичность по случаю
+PREVALENCE = 0.00172
+SENSITIVITY = 0.80
+SPECIFICITY = 0.95
+
+import pandas as pd
+import numpy as np
+pd.set_option("display.width", 200)
+pd.set_option("display.max_columns", 20)
+
+# ② Точность (PPV) по теореме Байеса: доля настоящих положительных среди отобранных
+ppv = SENSITIVITY * PREVALENCE / (SENSITIVITY * PREVALENCE + (1 - SPECIFICITY) * (1 - PREVALENCE))
+print('PPV (precision):', round(ppv, 4))
+
+# ③ Построим на базе 10 000 случаев
+n = 10000
+pos = n * PREVALENCE
+print('positives:', round(pos, 1), '| caught:', round(pos * SENSITIVITY, 1), '| false alarms:', round((n - pos) * (1 - SPECIFICITY), 1))
+
+# ④ Сравнение с данными этой задачи (5-Fold логистическая: TPR 0.7184, TNR 0.7992, доля заявлений 1.46%)
+tpr = 0.7184
+tnr = 0.7992
+pi = 927 / 63326
+print('travel insurance PPV:', round(tpr * pi / (tpr * pi + (1 - tnr) * (1 - pi)), 4))
+</script><script type="text/plain" id="src-f5" data-file="f5.py" data-formal="0">
+"""
+ИИ x Бизнес #1 Иншуртех_02_Классификация_на_практике · Часть 5, основной код (f5.py)
+Текст · Ан Сансун (генеральный директор M-Robo) · CC BY-NC 4.0
+
+Задание 5: сравнение реальных примеров с той же структурой (дисбаланс классов + редкие события)
+ ① Для каждого случая составьте таблицу базовой частоты, чувствительности и специфичности (источники — на странице части 5)
+ ② По теореме Байеса вычислите точность (PPV) и точность «всё негативно» как базовую линию
+ ③ Подсчитаем на базе 10 000 случаев: сколько найдено, сколько пропущено и сколько ложных тревог
+ ④ Для случаев с неопределённой базовой частотой пересчитайте точность, меняя только базовую частоту
+Файл данных не нужен.
+"""
+import pandas as pd
+
+pd.set_option("display.width", 200)
+pd.set_option("display.max_columns", 20)
+
+# ① Таблица случаев (значения, помеченные как «допущение», — не из источников)
+cases = pd.DataFrame([
+    ["card fraud (ULB)", 0.00172, 0.800, 0.950, "sens/spec assumed"],
+    ["mammography (BCSC 2017)", 0.0059, 0.869, 0.889, "prev = CDR 5.1/1000 / sens"],
+    ["disk failure (Backblaze)", 0.0136, 0.767, 0.958, "AFR 2025 + SMART 2016"],
+    ["insurance fraud (CAIF)", 0.10, 0.800, 0.950, "prev ~10% of P&C losses; sens/spec assumed"],
+    ["travel claim (this task, logistic)", 927 / 63326, 0.7184, 0.7992, "5-fold OOF, 2 файла"],
+], columns=["case", "prevalence", "sensitivity", "specificity", "note"])
+
+# ② Точность = найденные положительные / все срабатывания
+tp = cases["sensitivity"] * cases["prevalence"]
+fp = (1 - cases["specificity"]) * (1 - cases["prevalence"])
+cases["PPV"] = tp / (tp + fp)
+cases["acc_all_negative"] = 1 - cases["prevalence"]
+cases["acc_model"] = tp + cases["specificity"] * (1 - cases["prevalence"])
+cases["flag_rate"] = tp + fp
+
+# ③ База 10 000 случаев
+n = 10000
+cases["positives"] = n * cases["prevalence"]
+cases["caught"] = cases["positives"] * cases["sensitivity"]
+cases["missed"] = cases["positives"] - cases["caught"]
+cases["false_alarms"] = (n - cases["positives"]) * (1 - cases["specificity"])
+print("=== Case table (per 10,000) ===")
+print(cases.drop(columns="note").round(4).to_string(index=False))
+print()
+print(cases[["case", "note"]].to_string(index=False))
+
+# ④ Как меняется точность при изменении только базовой частоты (чувствительность 0.80, специфичность 0.95 фиксированы)
+prev = pd.Series([0.001, 0.005, 0.0146, 0.03, 0.05, 0.10, 0.20], name="prevalence")
+ppv = 0.80 * prev / (0.80 * prev + 0.05 * (1 - prev))
+print()
+print("=== PPV vs prevalence (sens 0.80, spec 0.95) ===")
+print(pd.DataFrame({"prevalence": prev, "PPV": ppv.round(4)}).to_string(index=False))
+
+# Проверка: совпадает ли расчёт для скрининга рака с PPV1 4,4% из статьи
+print()
+print("mammography PPV check (paper PPV1 = 0.044):", round(cases.loc[1, "PPV"], 4))
+</script>
+<details class="run"><summary>Показать результат выполнения (вывод официального кода f5.py)</summary><pre>=== Таблица случаев (на 10 000) ===
+                              случай  базовая частота  чувствительность  специфичность    PPV  точность при «всё без события»  точность модели  доля срабатываний  положительных  найдено  пропущено  ложных тревог
+                  мошенничество с картами (ULB)      0.0017       0.8000       0.9500 0.0268            0.9983     0.9497     0.0513    17.2000  13.7600   3.4400      499.1400
+           маммография (BCSC 2017)      0.0059       0.8690       0.8890 0.0444            0.9941     0.8889     0.1155    59.0000  51.2710   7.7290     1103.4510
+          отказ дисков (Backblaze)      0.0136       0.7670       0.9580 0.2011            0.9864     0.9554     0.0519   136.0000 104.3120  31.6880      414.2880
+            страховое мошенничество (CAIF)      0.1000       0.8000       0.9500 0.6400            0.9000     0.9350     0.1250  1000.0000 800.0000 200.0000      450.0000
+заявка на путешествие (эта задача, логистическая)      0.0146       0.7184       0.7992 0.0505            0.9854     0.7980     0.2084   146.3854 105.1633  41.2221     1978.6058
+
+                              случай                                       примечание
+                  мошенничество с картами (ULB)                          чувствительность/специфичность приняты
+           маммография (BCSC 2017)                 базовая частота = частота 5,1/1000 / чувствительность
+          отказ дисков (Backblaze)                      AFR 2025 + SMART 2016
+            страховое мошенничество (CAIF)  базовая частота ~10% убытков P&amp;C; чувствительность/специфичность приняты
+заявка на путешествие (эта задача, логистическая)                             5-fold OOF, часть 2
+
+=== PPV в зависимости от базовой частоты (чувствительность 0.80, специфичность 0.95) ===
+ базовая частота    PPV
+     0.0010 0.0158
+     0.0050 0.0744
+     0.0146 0.1916
+     0.0300 0.3310
+     0.0500 0.4571
+     0.1000 0.6400
+     0.2000 0.8000
+
+Проверка PPV для маммографии (PPV1 из статьи = 0.044): 0.0444</pre></details></div></div></section><section class="part" id="prompt"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">✦</div><h2>Учиться вместе с ИИ<span class="en">AI tutor prompt</span></h2><p>Вставьте этот текст в ChatGPT, Claude, Gemini и т.п. Измените только то, что в квадратных скобках.</p></div><div class="body"><div class="prompt"><pre id="prompt-5"># 역할
+당신은 보험 데이터 분석 과제를 돕는 튜터입니다. 저는 「AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전」 5편 「희소 이벤트는 어디에나 있다」을 따라 하며 과제 문항 5을 풀고 있습니다.
+정답을 대신 써 주지 말고, 제가 직접 실행하고 이해할 수 있게 도와 주세요.
+
+# 배경
+- 데이터: 여행자보험 63,326건 (data/travel_insurance.csv, 원 출처 fintech-data/Revolution)
+- 열: Agency · Agency Type · Distribution Channel · Product Name · Duration(보험 기간) · Destination(여행 국가) · Net Sales(순매출) · Commision (in value)(수수료) · Gender(71% 결측) · Age · Claim(Yes/No = 맞힐 대상)
+- 청구(Claim=Yes) 927건(1.46%), 약 1 : 67 의 극단적 불균형
+- 내 수준: [예: 파이썬 조금, 통계 처음]
+
+# 해 줄 일
+1. 클래스 불균형 + 희소 이벤트 탐지 구조의 실제 사례를 찾는 검색어를 추천해 주세요(출처를 반드시 확인하도록).
+2. 사례마다 (a) 요약·출처 (b) 같은 점 (c) 이유 (d) 해결 전략 표를 만드는 틀을 주세요.
+3. 기저율·민감도·특이도로 정밀도(PPV)를 계산하는 코드를 보여 주세요.
+4. 이 과제 데이터에 적용할 해결 전략 우선순위 3개를 정하는 기준을 제안해 주세요.
+
+# 반드시 지킬 것 (과제 제약)
+- 데이터 증강 금지: SMOTE · ADASYN · 오버샘플링 · 합성 데이터 · 단순 복제 모두 쓰지 않기. 불균형은 class_weight 와 임계값으로만
+- StratifiedKFold(n_splits=5, shuffle=True, random_state=42) 사용, fold 별 점수 5개 + 평균 ± 표준편차
+- 전처리(표준화 등)는 Pipeline 안에서 fold 학습 데이터로만 fit (누수 금지)
+- 임계값은 학습 데이터의 교차검증 확률로만 결정, 시험 데이터로 고르지 않기
+- Accuracy 만 보고하지 않기: Precision · Recall · F1 · ROC-AUC 함께
+- 실행하지 않은 숫자를 지어내지 말고, 내가 실행해서 채울 수 있는 빈 표로 주기
+- 내가 바꿀 줄에는 # [변경] 주석
+
+# 답변 형식
+1) 한 문단 요약  2) 단계별 설명(비유 하나)  3) Colab 코드  4) 결과 읽는 법  5) 내가 스스로 확인할 질문 2개</pre></div><div class="btns"><button class="btn small" data-copy="prompt-5">Скопировать промпт</button><button class="btn small" data-save="prompt-5" data-name="ai_prompt_5.txt">Скачать .txt</button></div></div></div></section><section class="part" id="glossary"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">?</div><h2>Словарь терминов<span class="en">Glossary</span></h2><p>Сначала аналогия, потом смысл.</p></div><div class="body"><dl class="gloss"><div><dt>Редкое событие</dt><dd><i>Жемчужина в песке.</i> Событие, которое происходит в очень малой доле от всех случаев (мошенничество, болезнь, поломка, заявление).</dd></div><div><dt>Базовая доля</dt><dd><i>Исходная доля.</i> Доля положительных до проверки. Сильно влияет на точность.</dd></div><div><dt>AUPRC</dt><dd><i>Площадь под PR-кривой.</i> Метрика, которую рекомендуют для выявления дисбаланса (по описанию данных по картам).</dd></div><div><dt>Обучение с учётом стоимости</dt><dd><i>Разные штрафы за разные ошибки.</i> Обучение, при котором ошибка на положительном классе стоит дороже, как class_weight.</dd></div><div><dt>AFR</dt><dd><i>Годовая частота отказов.</i> Доля жёстких дисков, отказавших за год.</dd></div><div><dt>Полнота (скрининг)</dt><dd><i>Доля повторных обследований.</i> Доля скринингов, где запрошены дополнительные исследования = доля положительных решений.</dd></div></dl></div></div></section><section class="part" id="author-sec"><div class="wrap"><div class="body"><a class="teach-link" href="answers.html#a5">Для преподавателя и репетитора → ответы для преподавателя (часть 5): ответы · критерии оценки · реплики для занятия</a>
+<div class="card"><h3>Текст · Ан Сансун (генеральный директор M-Robo)</h3><p class="cap">Генеральный директор M-Robo. Создаём учебные материалы, по которым можно пройти путь применения финансовых и страховых данных и ИИ в реальной работе, просто нажимая кнопки.</p></div></div></div></section><section class="outro" id="outro"><div class="wrap"><div class="body"><h2>Спасибо за труд!</h2>
+<img class="scene" src="assets/s5.webp" alt="Ассистент, который осматривает четыре окна: карточные платежи · смотровая · серверная · стол расследований" width="1440" height="800" loading="lazy">
+<div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Доктор<span class="npc" title="NPC">NPC</span></b><ul><li>Мошенничество, скрининг, отказы, страховое мошенничество — всё это «редкий положительный класс»: точность — ловушка</li><li>При низкой базовой частоте даже хорошая чувствительность и специфичность дают низкую точность</li><li>Без аугментации: обучение с учётом стоимости · честная оценка (PR-AUC · доверительные интервалы) · проверка при развёртывании</li></ul></div></div><div class="say bomi"><div class="av" data-face="proud" aria-hidden="true"><img src="assets/av_bomi_proud.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Ассистент</b><p>Вы решили все пять заданий! Теперь перепишем отчёт с моими цифрами.</p></div></div><div class="say fly"><div class="av" data-face="idea" aria-hidden="true"><img src="assets/av_fly_idea.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Исследователь-дрозофила</b><p>Дальше — сумма заявлений. Как предсказать число, которое почти всегда равно 0?</p></div></div></div>
+<div class="nav-eps"><a class="btn" href="4_html_deploy.html">← Предыдущая часть: можно ли просто вставить эту модель в HTML</a><a class="btn" href="index.html">Главная</a><a class="btn primary" href="answers.html">Ответы для преподавателя →</a></div></div></div></section><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, соответствия с биологией, утверждения и открытые вопросы этой страницы. Ищите, нажимайте на пункт, чтобы увидеть связи, и возвращайтесь к тексту через «Перейти к объяснению».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "5_similar_cases", "nodes": [{"id": "lab:concept/base-rate", "type": "Concept", "label": {"ko": "기저율", "en": "base rate", "ru": "Базовая доля"}, "page": "5_similar_cases", "anchor": "#ppv", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "crime"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "증거를 보기 전, 모집단에서 그 사건이 일어나는 비율.", "ru": "Доля, с которой событие встречается в генеральной совокупности до того, как мы видим доказательства."}}, {"id": "lab:concept/sensitivity", "type": "Concept", "label": {"ko": "민감도", "en": "sensitivity", "ru": "Чувствительность"}, "page": "5_similar_cases", "anchor": "#cases", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실제 있는 경우를 양성으로 잡아내는 비율. TP ÷ (TP+FN)", "ru": "Доля реальных случаев, которые модель верно отмечает как положительные. TP ÷ (TP+FN)"}}, {"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "ru": "Точность"}, "page": "5_similar_cases", "anchor": "#rate-tip", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다.", "ru": "Доля верных ответов. При дисбалансе легко ошибиться в оценке."}}, {"id": "lab:metric/precision", "type": "Metric", "label": {"ko": "정밀도", "en": "Precision", "ru": "Точность (Precision)"}, "page": "5_similar_cases", "anchor": "#ppv", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "불량이라 한 것 중 진짜 불량의 비율.", "ru": "Доля действительно дефектных среди тех, что помечены как дефектные."}}, {"id": "lab:metric/auc", "type": "Metric", "label": {"ko": "AUC", "en": "Area under the ROC curve"}, "page": "5_similar_cases", "anchor": "#priority", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "ROC 곡선 아래 넓이, 0.5 무작위·1 완벽", "ru": "Площадь под кривой ROC: 0.5 — случайно, 1 — идеально"}}, {"id": "lab:metric/recall", "type": "Metric", "label": {"ko": "재현율", "en": "Recall", "ru": "Полнота (Recall)"}, "page": "5_similar_cases", "anchor": "#priority", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실제 불량 중 잡은 비율.", "ru": "Доля найденных дефектов среди всех реально дефектных."}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ru": "Обучение"}, "page": "5_similar_cases", "anchor": "#author-sec", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/llm-benchmarks", "type": "Concept", "label": {"ko": "벤치마크", "en": "Benchmarks", "ru": "эталон"}, "page": "5_similar_cases", "anchor": "#cases", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "llm"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss", "ru": "функция потерь"}, "page": "5_similar_cases", "anchor": "#cases", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.", "ru": "Число, показывающее, насколько рисунок отличается от правильного ответа. На этой странице — среднее квадратов разностей пикселей."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "ru": "Промпт"}, "page": "5_similar_cases", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "ru": "Текст, который говорит ИИ, что создать."}}, {"id": "lab:concept/accuracy-paradox", "type": "Concept", "label": {"ko": "정확도의 함정", "en": "Accuracy paradox", "ru": "Ловушка точности"}, "page": "5_similar_cases", "anchor": "#rate-tip", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다", "ru": "Если положительных мало, то ответ «всё негативно» даёт высокую точность, поэтому по одной точности модель не выбрать"}}, {"id": "lab:term/credit", "type": "Term", "label": {"ko": "대변", "en": "credit", "ru": "Кредит"}, "page": "5_similar_cases", "anchor": "#cases", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "거래를 적을 때 오른쪽 칸. 부채·자본·수익이 늘면 오른쪽에 적는다.", "ru": "Правая колонка при записи операции. Когда растут обязательства, капитал или доход, их записывают справа."}}, {"id": "lab:topic/bayes-theorem", "type": "Topic", "label": {"ko": "베이즈 정리", "en": "Bayes' theorem", "ru": "Теорема Байеса"}, "page": "5_similar_cases", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/precision-recall", "type": "Topic", "label": {"ko": "정밀도·재현율", "en": "Precision and recall", "ru": "Точность и полнота"}, "page": "5_similar_cases", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "ru": "Метрики точности и функции потерь"}, "page": "5_similar_cases", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/roc-auc", "type": "Topic", "label": {"ko": "ROC·AUC", "en": "ROC and AUC"}, "page": "5_similar_cases", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ru": "Обучение"}, "page": "5_similar_cases", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/llm-benchmarks", "type": "Topic", "label": {"ko": "벤치마크", "en": "Benchmarks", "ru": "эталон"}, "page": "5_similar_cases", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["llm"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function", "ru": "функция потерь"}, "page": "5_similar_cases", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "ru": "Промптинг"}, "page": "5_similar_cases", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/journal-entries", "type": "Topic", "label": {"ko": "분개", "en": "Journal entries", "ru": "Проводка"}, "page": "5_similar_cases", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}], "edges": [{"s": "lab:concept/base-rate", "p": "lab:broader", "o": "lab:topic/bayes-theorem", "anchor": "#ppv", "confidence": "medium"}, {"s": "lab:concept/sensitivity", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#cases", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#rate-tip", "confidence": "medium"}, {"s": "lab:metric/precision", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#ppv", "confidence": "medium"}, {"s": "lab:metric/auc", "p": "lab:broader", "o": "lab:topic/roc-auc", "anchor": "#priority", "confidence": "medium"}, {"s": "lab:metric/recall", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#priority", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#author-sec", "confidence": "medium"}, {"s": "lab:concept/llm-benchmarks", "p": "lab:broader", "o": "lab:topic/llm-benchmarks", "anchor": "#cases", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#cases", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/accuracy-paradox", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#rate-tip", "confidence": "medium"}, {"s": "lab:term/credit", "p": "lab:broader", "o": "lab:topic/journal-entries", "anchor": "#cases", "confidence": "medium"}, {"s": "lab:metric/recall", "p": "lab:contrastsWith", "o": "lab:metric/precision", "anchor": "#priority", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:metric/precision", "p": "lab:contrastsWith", "o": "lab:metric/recall", "anchor": "#ppv", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5편 · 희소 이벤트는 어디에나 있다 | 인슈어테크 #2 실전","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전","schema:about":[{"@id":"lab:concept/base-rate"},{"@id":"lab:concept/sensitivity"},{"@id":"lab:metric/accuracy"},{"@id":"lab:metric/precision"},{"@id":"lab:metric/auc"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/base-rate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기저율","@language":"ko"},{"@value":"base rate","@language":"en"}],"skos:definition":[{"@value":"증거를 보기 전, 모집단에서 그 사건이 일어나는 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#ppv","lab:broader":[{"@id":"lab:topic/bayes-theorem"}],"skos:broader":[{"@id":"lab:topic/bayes-theorem"}]},{"@id":"lab:concept/sensitivity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"민감도","@language":"ko"},{"@value":"sensitivity","@language":"en"}],"skos:definition":[{"@value":"실제 있는 경우를 양성으로 잡아내는 비율. TP ÷ (TP+FN)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#cases","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#rate-tip","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:metric/precision","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정밀도","@language":"ko"},{"@value":"Precision","@language":"en"}],"skos:definition":[{"@value":"불량이라 한 것 중 진짜 불량의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#ppv","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}],"lab:contrastsWith":[{"@id":"lab:metric/recall"}]},{"@id":"lab:metric/auc","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"AUC","@language":"ko"},{"@value":"Area under the ROC curve","@language":"en"}],"skos:definition":[{"@value":"ROC 곡선 아래 넓이, 0.5 무작위·1 완벽","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#priority","lab:broader":[{"@id":"lab:topic/roc-auc"}],"skos:broader":[{"@id":"lab:topic/roc-auc"}]},{"@id":"lab:metric/recall","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"재현율","@language":"ko"},{"@value":"Recall","@language":"en"}],"skos:definition":[{"@value":"실제 불량 중 잡은 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#priority","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}],"lab:contrastsWith":[{"@id":"lab:metric/precision"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#author-sec","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:concept/llm-benchmarks","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벤치마크","@language":"ko"},{"@value":"Benchmarks","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#cases","lab:broader":[{"@id":"lab:topic/llm-benchmarks"}],"skos:broader":[{"@id":"lab:topic/llm-benchmarks"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#cases","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/accuracy-paradox","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정확도의 함정","@language":"ko"},{"@value":"Accuracy paradox","@language":"en"}],"skos:definition":[{"@value":"양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#rate-tip","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:term/credit","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"대변","@language":"ko"},{"@value":"credit","@language":"en"}],"skos:definition":[{"@value":"거래를 적을 때 오른쪽 칸. 부채·자본·수익이 늘면 오른쪽에 적는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_similar_cases","lab:anchor":"#cases","lab:broader":[{"@id":"lab:topic/journal-entries"}],"skos:broader":[{"@id":"lab:topic/journal-entries"}]},{"@id":"lab:topic/bayes-theorem","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"베이즈 정리","@language":"ko"},{"@value":"Bayes' theorem","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"},{"@id":"lab:topic/precision-recall","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정밀도·재현율","@language":"ko"},{"@value":"Precision and recall","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"},{"@id":"lab:topic/roc-auc","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"ROC·AUC","@language":"ko"},{"@value":"ROC and AUC","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"},{"@id":"lab:topic/llm-benchmarks","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벤치마크","@language":"ko"},{"@value":"Benchmarks","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"},{"@id":"lab:topic/journal-entries","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분개","@language":"ko"},{"@value":"Journal entries","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_similar_cases","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Часть 5 · Редкие события встречаются повсюду | Инсуртех #2 практика", "number": "06", "series": "AI(искусственный интеллект) x бизнес #1 Insurtech_02_классификация_практика", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/base-rate", "lab:concept/sensitivity", "lab:metric/accuracy", "lab:metric/precision", "lab:metric/auc"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_classification_model_02/5_similar_cases.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Часть 5 · Редкие события есть везде | Иншуртех #2 Практика. ИИ x Бизнес #1 Иншуртех_02_Классификация_на_практике, v1.1.", "title_ko": "5편 · 희소 이벤트는 어디에나 있다 | 인슈어테크 #2 실전", "series_ko": "AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전", "suggestedCitation_ko": "안상선 (2026). 5편 · 희소 이벤트는 어디에나 있다 | 인슈어테크 #2 실전. AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전, v1.1.", "language": ["ru"], "translationOf": "5_similar_cases.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>Редкие события есть везде</b> · ИИ x Бизнес #1 Иншуртех_02_Классификация_на_практике</p><p>Текст · Ан Сансун (генеральный директор M-Robo)</p>
+<p><b>Учебная модель:</b> в этой серии используются открытые учебные данные страхования путешествий (63 326 записей, исходный файл travel insurance.csv из fintech-data/Revolution, скопирован в этот репозиторий как data/travel_insurance.csv). Синтетические данные не создаются и не дополняются. Браузерные упражнения — учебная реализация, поэтому код и цифры могут немного отличаться от стандартной реализации; где так, это указано на месте. Цифры в кейсах — значения из соответствующих источников, а чувствительность и специфичность для мошенничества с картами и страхованием — допущения для сравнения.</p><p><b>Внимание:</b> пример учебный и не является советом по страхованию, тарифам или выплатам. Реальные страховые андеррайтинг и расчёт тарифов регулируются надзорными правилами и актуарными стандартами. Использование признаков, которые ставят в невыгодное положение отдельные группы (например, пол или возраст), может быть запрещено или ограничено.</p>
+<p><b>Данные:</b> открытые учебные данные Travel Insurance · копия в репозитории <a href="data/travel_insurance.csv">data/travel_insurance.csv</a> (первоисточник <a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/travel%20insurance.csv">fintech-data/Revolution</a>) · разбиение на обучение/тест <a href="data/split.csv">data/split.csv</a> · предыдущая серия <a href="https://adminmrobo.github.io/ai-biz-insurtech-01/">Страховые технологии_01 классификация</a></p>
+<p><b>Источники:</b> руководство пользователя scikit-learn (Nearest Neighbors, SVM, Linear Models, Decision Trees, Model evaluation) · плейбук «Пошаговое руководство по созданию интерактивных HTML-курсов v3»</p>
+<p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ru">CC BY-NC 4.0</a> — пример указания источника: «ИИ (искусственный интеллект) x Бизнес #1 Insurtech_02_Классификация_практика, текст · Ahn Sangsun (генеральный директор M-Robo), CC BY-NC 4.0»</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-02/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>Верно.</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>Подумайте ещё раз.</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='Скопировано';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='Выделите и скопируйте вручную'})}catch(e){btn.textContent='Выделите и скопируйте вручную'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# Общая загрузка кода (Colab)','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+// ---------- 혼동행렬 ----------
+function cmHTML(m){return `<div></div><div class="h">Прогноз: нет выплаты</div><div class="h">Прогноз: риск выплаты</div>\n <div class="h rh">Фактически без выплаты</div><div class="c ok"><b>${nf(m.tn)}</b><span>Пропущено штатно</span></div><div class="c"><b>${nf(m.fp)}</b><span>Доп. проверка (ложная тревога)</span></div>\n <div class="h rh">Фактически с выплатой</div><div class="c bad"><b>${nf(m.fn)}</b><span>⚠ Пропущенная выплата</span></div><div class="c ok"><b>${nf(m.tp)}</b><span>Найденная выплата</span></div>`}
+
+const D={"cases":[{"name":"Мошенничество с картами","prev":0.00172},{"name":"Скрининг рака молочной железы","prev":0.0059},{"name":"Отказ дисков","prev":0.0136},{"name":"Страховое мошенничество","prev":0.1}]};
+// 기저율 비교 막대 (로그 눈금)
+function drawRates(){const items=[{name:'Эта задача (заявления по страхованию путешествий)',prev:0.01464,me:1},...D.cases.filter(c=>c.prev)].sort((a,b)=>a.prev-b.prev);const cv=document.getElementById('rate-cv');const {c,w,h}=prep(cv,36+items.length*34);
+ const L=190,R=60,T=24;const lo=-4,hi=0;const X=v=>L+(Math.log10(v)-lo)/(hi-lo)*(w-L-R);c.fillStyle=cssv('--surface');c.fillRect(0,0,w,h);c.font='11px '+cssv('--f-body');
+ [0.0001,0.001,0.01,0.1,1].forEach(v=>{c.strokeStyle=cssv('--grid');c.beginPath();c.moveTo(X(v),T-6);c.lineTo(X(v),h-4);c.stroke();c.fillStyle=cssv('--muted');c.textAlign='center';c.fillText((v*100)+'%',X(v),T-10)});
+ window._rb=[];items.forEach((it,i)=>{const y=T+8+i*34;c.fillStyle=cssv('--ink');c.textAlign='right';c.font=(it.me?'600 ':'')+'12px '+cssv('--f-body');c.fillText(it.name,L-8,y+12);
+  c.fillStyle=cssv(it.me?'--c-3':'--c-claim');c.beginPath();const ww=X(it.prev)-L;c.roundRect?c.roundRect(L,y+2,ww,16,[0,4,4,0]):c.rect(L,y+2,ww,16);c.fill();c.fillStyle=cssv('--muted');c.textAlign='left';c.font='11px '+cssv('--f-body');c.fillText((it.prev*100).toPrecision(3)+'%',X(it.prev)+6,y+14);_rb.push([L,y,w,y+20,it.name+' · '+(it.prev*100).toPrecision(3)+'%'])});
+ const tip=document.getElementById('rate-tip');cv.onmousemove=ev=>{const r=cv.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;const b=_rb.find(b=>my>=b[1]&&my<=b[3]);if(!b){tip.hidden=true;return}tip.hidden=false;tip.style.left=mx+'px';tip.style.top=my+'px';tip.textContent=b[4]};cv.onmouseleave=()=>tip.hidden=true}
+drawRates();onTheme(drawRates);
+// 정밀도 계산기: 기저율 슬라이더는 로그 눈금 (0.01% ~ 50%)
+const pvFromS=s=>Math.pow(10,-4+s/1000*(Math.log10(0.5)+4)),sFromPv=p=>Math.round((Math.log10(p)+4)/(Math.log10(0.5)+4)*1000);
+function calc(){const pv=pvFromS(+document.getElementById('pv').value),se=+document.getElementById('se').value/100,sp=+document.getElementById('sp').value/1000;
+ document.getElementById('pvv').textContent=(pv*100).toPrecision(3)+'%';document.getElementById('sev').textContent=(se*100).toFixed(0)+'%';document.getElementById('spv').textContent=(sp*100).toFixed(1)+'%';
+ const n=10000,pos=n*pv,tp=pos*se,fp=(n-pos)*(1-sp),ppv=tp/(tp+fp),acc=(tp+(n-pos)*sp)/n;
+ document.getElementById('o-ppv').textContent=(ppv*100).toFixed(2)+'%';document.getElementById('o-pos').textContent=pos.toFixed(1);document.getElementById('o-tp').textContent=tp.toFixed(1);document.getElementById('o-fp').textContent=nf(Math.round(fp));document.getElementById('o-acc').textContent=(acc*100).toFixed(2)+'%';
+ drawGrid(pos,tp,fp,ppv)}
+function drawGrid(pos,tp,fp,ppv){const cv=document.getElementById('grid-cv');const {c,w,h}=prep(cv,Math.max(160,Math.min(260,cv.parentNode.clientWidth*0.25)));const cols=100,rows=100;const s=Math.min((w-4)/cols,(h-4)/rows*1);
+ c.fillStyle=cssv('--surface');c.fillRect(0,0,w,h);const ox=(w-cols*s)/2,oy=(h-rows*s)/2;let k=0;const nT=Math.round(tp),nF=Math.round(fp),nM=Math.round(pos)-nT;
+ for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){let col;if(k<nT)col=cssv('--c-claim');else if(k<nT+nM)col=cssv('--risk');else if(k<nT+nM+nF)col=cssv('--c-no');else col=cssv('--sunken');c.fillStyle=col;c.fillRect(ox+q*s,oy+r*s,Math.max(1,s-0.4),Math.max(1,s-0.4));k++}
+ document.getElementById('grid-cap').innerHTML='Одна точка = 1 случай, 10 000 случаев. <b style="color:var(--c-claim)">Оранжевый</b> = найденные положительные '+nT+'случаев, <b style="color:var(--risk)">красный</b> = пропущенные положительные '+nM+'случаев, <b style="color:var(--c-no)">синий</b> = ложные срабатывания '+nf(nF)+'случаев. Из отобранных настоящих '+(ppv*100).toFixed(1)+'%.'}
+['pv','se','sp'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+document.querySelectorAll('[data-pv]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('pv').value=sFromPv(+b.dataset.pv);document.getElementById('se').value=Math.round(+b.dataset.se*100);document.getElementById('sp').value=Math.round(+b.dataset.sp*1000);calc()}));
+document.getElementById('pv').value=sFromPv(0.01464);calc();onTheme(calc);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

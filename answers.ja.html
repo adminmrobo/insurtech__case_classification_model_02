@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "answers.html", "en": "answers.en.html", "zh": "answers.zh.html", "ja": "answers.ja.html", "uz": "answers.uz.html", "ru": "answers.ru.html", "vi": "answers.vi.html"}, "cur": "ja", "auto": true, "key": "insurtech_case_classific_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it2_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='この言語版はまだ準備中です（'+l+'）。韓国語版をご覧いただきます。'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='言語版ファイルが見つかりませんでした：'+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>教育者用の正解 | インシュアテック #2 実践</title>
+<meta name="description" content="AI（人工知能）x ビジネス #1 インシュアテック_02_分類モデル_実践 全5回の確認問題の正解・採点基準・講義トーク。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+
+.task{border:1px solid var(--line);border-left:4px solid var(--data);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;display:grid;gap:8px}
+.task .tt{font-family:var(--f-pixel);font-size:.8rem;color:var(--data)}
+.task ul{margin:0;padding-left:1.2em}
+.answer{border:2px dashed var(--accent);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;background:var(--surface)}
+.answer .tt{font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--sunken)}
+.chips span.ban{border-color:var(--risk);color:var(--risk);background:var(--risk-bg)}
+.tagx{display:inline-block;font-size:.72rem;font-weight:600;background:var(--sunken);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--muted)}</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="教育者用の正解 | インシュアテック #2 実践">
+<meta name="dc.title" content="教育者用の正解 | インシュアテック #2 実践">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI(人工知能) x ビジネス #1 インシュアテック_02_分類モデル_実践">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="answers.html"><link rel="alternate" hreflang="en" href="answers.en.html"><link rel="alternate" hreflang="zh-CN" href="answers.zh.html"><link rel="alternate" hreflang="ja" href="answers.ja.html"><link rel="alternate" hreflang="uz" href="answers.uz.html"><link rel="alternate" hreflang="ru" href="answers.ru.html"><link rel="alternate" hreflang="vi" href="answers.vi.html"><link rel="alternate" hreflang="x-default" href="answers.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">インシュアテック #2 実践</a><div class="links"><a href="index.html">トップ画面</a><a href="#a1">1編</a><a href="#a2">2編</a><a href="#a3">3編</a><a href="#a4">4編</a><a href="#a5">5編</a></div><select id="lang-sel" aria-label="言語選択" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><p class="kicker">ANSWER KEY FOR EDUCATORS</p><h1>教育者用の正答</h1>
+<p class="lead">AI（人工知能）x ビジネス #1 インシュアテック_02_分類モデル_実践 全5回の確認問題の正解・採点基準・講義ガイドライン・セクションごとの講義トークです。課題の設問ごとの解答テンプレートは各回のページにあります。</p>
+<ul><li>学習者はまず各編で自分で解いてから確認してください。</li><li>講師は配点と台詞を授業に合わせて調整してください。台詞はセクションごとに導入・実演・質問・まとめの4行で、そのまま読んでも構いません。</li>
+<li>数値は Python 3 · scikit-learn で正式コードを実行した結果です（StratifiedKFold 5、random_state=42）。バージョンによって小数第4位が少し異なることがあります。</li></ul></div></header><section class="part" id="a1"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">1</div><h2>水増しなしで5-Foldにより性能を測り直す<span class="en">解説型</span></h2><p><a href="1_kfold_cv.html#author-sec">第1編ページの教育者向け案内に戻る</a></p></div>
+<div class="body"><h3>確認問題（4問）</h3><div class="card"><h3>問題1</h3><p>Q1. 課題がKFoldではなくStratifiedKFoldを求める最大の理由は？</p><ol><li>計算が速いから<br><span class=cap>誤解：速度はほとんど同じです。</span></li><li><b>fold ごとに請求の割合をそろえ、請求の少ない fold のせいでスコアが揺れないようにするため ✔ 正答</b></li><li>データが増えるから<br><span class=cap>誤解：層化はデータを増やしません。分け方を変えるだけです。</span></li></ol><p><b>解説</b> 混ぜない KFold では fold ごとの請求数が87〜254件、混ぜた KFold でも157〜202件ですが、StratifiedKFold では185〜186件になります。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題2</h3><p>Q2. 基準線の5-Fold平均正解率（98.54%）がすべてのモデルより高いです。正しい解釈は？</p><ol><li>基準線が最も良いモデルだから<br><span class=cap>誤解：基準線は請求の顧客を一人も見つけられません（再現率0）。</span></li><li><b>このデータでは正解率が未請求の判定に支配されるため、正解率でモデルを選んではいけない ✔ 正答</b></li><li>モデルにバグがあるから<br><span class=cap>誤解：モデルは請求の顧客を50〜72%見つけています。正解率が低いのは誤検知のためです。</span></li></ol><p><b>解説</b> 正解率 = π·TPR + (1−π)·TNR で、π=1.46% なのでほぼ TNR と同じです（2編）。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題3</h3><p>Q3. 標準化（StandardScaler）をPipeline内に入れた理由は？</p><ol><li>コードが短くなるから<br><span class=cap>誤解：それも利点ですが、核心ではありません。</span></li><li><b>fold ごとに学習データだけで平均・標準偏差を計算し、検証 fold の情報が漏れ込まないようにするため（リーク防止） ✔ 正答</b></li><li>Pipeline が class_weight を自動で決めて<br><span class=cap>誤解：class_weight はモデルの設定です。</span></li></ol><p><b>解説</b> 全データで標準化してから分けると、検証 fold の平均・分散が学習に混ざります。課題の制約3（データリーク禁止）に当たります。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題4</h3><p>Q4. ロジスティックのfold別再現率は0.670〜0.773でした。報告書に書くのに最も適切な表現は？</p><ol><li>再現率 0.773（最も良い fold）<br><span class=cap>誤解：最も良い fold だけを選ぶのは誇張です。</span></li><li><b>再現率 0.7185 ± 0.0395（5-Fold の平均 ± 標準偏差）✔ 正解</b></li><li>再現率 0.72（一度測った値）<br><span class=cap>誤解：課題はホールドアウト1回の結果を減点します。</span></li></ol><p><b>解説</b> 1つの fold の請求顧客は185人なので、1〜2人の違いで数%ポイント動きます。平均と揺れを一緒に示します。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><h3>講義のセリフ</h3><div class="cols"><div class="card"><h3>5つに切り分ける</h3><p><span class="tagx">導入</span> 今日は課題の問題1、5-Fold 交差検証で性能を測る方法を見ます。</p><p><span class="tagx">デモ</span> ボタンを押す前に：データを混ぜずに5つに切ると、fold ごとの請求数は同じでしょうか？</p><p><span class="tagx">質問</span> 混ぜない KFold で請求が最も少ない fold と多い fold は、それぞれ何人ですか？</p><p><span class="tagx">まとめ</span> 層化＋混ぜることで fold ごとに請求185〜186人。誤解：「KFold なら全部同じ」。</p></div><div class="card"><h3>fold ごとのスコア</h3><p><span class="tagx">導入</span> fold のスコア5つと平均 ± 標準偏差を表にします。</p><p><span class="tagx">デモ</span> 指標を Recall に変えると、点はさらに散らばるでしょうか、まとまるでしょうか？</p><p><span class="tagx">質問</span> 決定木の再現率が最も低い fold は何番で、値はいくつですか？</p><p><span class="tagx">まとめ</span> 揺れまで報告する。誤解：「最も良い fold を使えばいい」。</p></div><div class="card"><h3>正解率の落とし穴</h3><p><span class="tagx">導入</span> Accuracy だけを報告すると何が危ないのか、数字で見ます。</p><p><span class="tagx">デモ</span> 基準線の正解率はモデルより高いでしょうか、低いでしょうか？</p><p><span class="tagx">質問</span> 基準線は請求顧客を何人見つけましたか？</p><p><span class="tagx">まとめ</span> 正解率1位は何もしないモデル。誤解：「正解率が高ければ良いモデル」。</p></div></div></div></div></section><section class="part" id="a2"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">2</div><h2>請求者だけ、非請求者だけの的中率<span class="en">解説型</span></h2><p><a href="2_conditional_accuracy.html#author-sec">2編ページの教育者向け案内に戻る</a></p></div>
+<div class="body"><h3>確認問題（3問）</h3><div class="card"><h3>問題1</h3><p>Q1. 「請求者のみを対象とした正解率」を条件付き確率で書くと？</p><ol><li>P(実際 = 請求 | 予測 = 請求)<br><span class=cap>誤解：それは適合率です。条件（縦線の右）が「予測 = 請求」です。</span></li><li><b>P(予測 = 請求 | 実際 = 請求) ✔ 正解</b></li><li>P(予測 = 実際)<br><span class=cap>誤解：それは全体の正解率です。</span></li></ol><p><b>解説</b> 条件が「実際 = 請求」なので、分母は実際の請求者927人です。再現率（TPR）と同じです。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題2</h3><p>Q2. ロジスティックのTPR 0.7184、TNR 0.7992、π 0.0146のとき、全体正解率に最も近い値は？</p><ol><li>(0.7184 + 0.7992) ÷ 2 = 0.7588<br><span class=cap>誤解：それは均衡的中率です。2つのグループの大きさを同じとみなした値です。</span></li><li><b>0.0146 × 0.7184 + 0.9854 × 0.7992 ≈ 0.7981 ✔ 正解</b></li><li>0.7184 × 0.7992 ≈ 0.574<br><span class=cap>誤解：掛け算ではなく加重平均です。</span></li></ol><p><b>解説</b> 重みはグループの割合なので、請求の割合が小さいほど全体の正解率は TNR に近づきます。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題3</h3><p>Q3. 閾値を下げると（より多く「請求」と判定すると）二つの条件付き正解率は？</p><ol><li>両方上がる<br><span class=cap>誤解：より多く請求と判定すると、非請求者を請求と誤判定する件も増え、TNR は下がります。</span></li><li><b>TPR は上がり、TNR は下がる ✔ 正解</b></li><li>両方そのまま<br><span class=cap>誤解：閾値は混同行列の4マスすべてを変えます。</span></li></ol><p><b>解説</b> 閾値スライダーで確認できます。極端にすると「全員請求」（TPR 1、TNR 0）になります。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><h3>講義のセリフ</h3><div class="cols"><div class="card"><h3>定義</h3><p><span class="tagx">導入</span> 請求者だけの的中率と非請求者だけの的中率を条件付き確率で書きます。</p><p><span class="tagx">デモ</span> 請求者だけの的中率の分母は何でしょうか？</p><p><span class="tagx">質問</span> ロジスティックの TP と FN はそれぞれ何人ですか？</p><p><span class="tagx">まとめ</span> P(予測=請求 | 実際=請求) = 再現率。誤解：適合率と混同。</p></div><div class="card"><h3>2つのグループの比較</h3><p><span class="tagx">導入</span> 5つのモデルと極端なモデル2つを並べて見ます。</p><p><span class="tagx">デモ</span>「全員請求」モデルの請求者だけの的中率はいくらでしょうか？</p><p><span class="tagx">質問</span> 2つの値が逆向きに動くモデルを探してください。</p><p><span class="tagx">まとめ</span> TPR と TNR はトレードオフ。片方だけを報告しない。</p></div><div class="card"><h3>全体の正解率との関係</h3><p><span class="tagx">導入</span> 全体の正解率 = π·TPR + (1−π)·TNR を確認します。</p><p><span class="tagx">デモ</span> π を50%に上げると、紫の点線はどちらへ行くでしょうか？</p><p><span class="tagx">質問</span> 実際の π で、全体の正解率は TPR と TNR のどちらに近いですか？</p><p><span class="tagx">まとめ</span> 請求の割合が小さいと全体の正解率 ≈ TNR。</p></div></div></div></div></section><section class="part" id="a3"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">3</div><h2>その数字を性能と呼ぶと起きること<span class="en">方法型</span></h2><p><a href="3_problems_fixes.html#author-sec">3編ページの教育者向け案内に戻る</a></p></div>
+<div class="body"><h3>確認問題（4問）</h3><div class="card"><h3>問題1</h3><p>Q1. 「請求者だけの正解率100%」のモデルがあるとき、最初に確認すべきことは？</p><ol><li>優れたモデルなので、すぐに配備する<br><span class=cap>誤解：「全員請求」と答えても100%です。</span></li><li><b>非請求者だけの的中率（TNR）と適合率・審査の割合 ✔ 正解</b></li><li>学習時間<br><span class=cap>誤解：性能の解釈とは関係ありません。</span></li></ol><p><b>解説</b>「全員請求」モデルは TPR 1、TNR 0、適合率 1.46%、審査の割合 100% です。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題2</h3><p>Q2. あるfoldで請求者185人中133人を見つけました（0.719）。95% Wilson信頼区間に最も近いものは？</p><ol><li>[0.715, 0.723]<br><span class=cap>誤解：分母が185人なので、こんなに狭くはなりません。</span></li><li><b>[0.650, 0.779] ✔ 正解</b></li><li>[0.30, 0.99]<br><span class=cap>誤解：広すぎます。電卓で確かめてください。</span></li></ol><p><b>解説</b> 半幅は約 ±6.5%p です。fold 間の 0.670〜0.773 の差はほとんどこの揺れの中に収まります。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題3</h3><p>Q3. 配布環境の請求率が1.46%→5%に上がると、同じモデル（TPR・TNRは同じ）の適合率は？</p><ol><li>そのまま 0.05<br><span class=cap>誤解：適合率は基準率によって変わります。</span></li><li><b>約 0.16 に上がる ✔ 正解</b></li><li>下がる<br><span class=cap>誤解：請求者が増えると、選んだ顧客のうち本当の請求の割合は上がります。</span></li></ol><p><b>解説</b> PPV = 0.7184×0.05 ÷ (0.7184×0.05 + 0.2008×0.95) ≈ 0.159。TPR・TNR だけを報告するとこの変化は見えません。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題4</h3><p>Q4. 改善策が課題の形式を満たすために必ず含むべきものは？</p><ol><li>使用したライブラリのバージョン<br><span class=cap>誤解：参考にはなりますが、課題の要求ではありません。</span></li><li><b>(a) 何を変えるか (b) なぜ解決するか (c) どの指標で確認するか ✔ 正解</b></li><li>問題と関係ない一般的なヒント<br><span class=cap>誤解：1対1の対応である必要があります。</span></li></ol><p><b>解説</b> 対応表の5行すべてが (a)(b)(c) の3マスを埋めています。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><h3>講義のセリフ</h3><div class="cols"><div class="card"><h3>1対1の対応表</h3><p><span class="tagx">導入</span> 請求者だけの的中率を性能と呼ぶときの問題5つと改善策。</p><p><span class="tagx">デモ</span>「全員請求」と答えると、請求者だけの的中率は何%でしょうか？</p><p><span class="tagx">質問</span> 表の (c) 欄の指標のうち、閾値に関係ないものは？</p><p><span class="tagx">まとめ</span> 問題ごとに (a)(b)(c) を埋める。</p></div><div class="card"><h3>信頼区間</h3><p><span class="tagx">導入</span> 分母185人の揺れを Wilson 区間で見ます。</p><p><span class="tagx">デモ</span> 133/185 の95%区間の幅は何%ポイントくらいでしょうか？</p><p><span class="tagx">質問</span> ロジスティックと SVC の区間は重なりますか？</p><p><span class="tagx">まとめ</span> 小さな差を優劣として語らない。</p></div><div class="card"><h3>基準率と入れ子の検証</h3><p><span class="tagx">導入</span> 請求の割合が変わると適合率はどう変わるか、閾値をどこで決めるか。</p><p><span class="tagx">デモ</span> 請求の割合が5%になると、適合率は上がるでしょうか？</p><p><span class="tagx">質問</span> 入れ子の交差検証での TPR の平均は目標80%を守ったでしょうか？</p><p><span class="tagx">まとめ</span> 選択は学習 fold の中だけで行う。</p></div></div></div></div></section><section class="part" id="a4"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">4</div><h2>そのモデル、HTMLにそのまま入れてもいいのか<span class="en">まとめ型</span></h2><p><a href="4_html_deploy.html#author-sec">4編ページの教育者向け案内に戻る</a></p></div>
+<div class="body"><h3>確認問題（3問）</h3><div class="card"><h3>問題1</h3><p>Q1. ロジスティックの係数58個だけをHTMLに移すとなぜダメなのでしょうか？</p><ol><li>係数が多すぎるから<br><span class=cap>誤解：58個はとても少ない数です。</span></li><li><b>係数は、整理・エンコーディング・標準化を経た入力に掛ける値なので、その段階（ルール・辞書・平均・標準偏差・列の順序）が一緒に必要で、同じ計算になるから ✔ 正解</b></li><li>ブラウザは小数の計算ができないから<br><span class=cap>誤解：JS は sklearn と小数点以下15桁まで同じ値を出します（このページで検証）。</span></li></ol><p><b>解説</b> ルール1つ（性別の空欄）が抜けただけで52%の判定が変わります。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題2</h3><p>Q2. 性別が空欄の顧客を規則なしで計算すると、なぜ判定が大きく変わるのでしょうか？</p><ol><li><b>空欄が0に変わって性別の列がすべて0になり、drop_first で抜けた基準カテゴリ（F）として計算されるから ✔ 正解</b></li><li>ブラウザがエラーを出すから<br><span class=cap>誤解：エラーなしに静かに間違った値を出します。だからこそ危険です。</span></li><li>性別は判定に影響しないから<br><span class=cap>誤解：Unknown カテゴリの係数が大きく（請求率0.64%）、影響は大きいです。</span></li></ol><p><b>解説</b> 学習時の Unknown は別のカテゴリでした。配備時にそのカテゴリが消えると、別の顧客として計算されます。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題3</h3><p>Q3. ブラウザの判定が正しいかを確かめる最も確実な方法は？</p><ol><li>数人だけ手で計算してみる<br><span class=cap>誤解：境界付近の顧客で生じる差を見落とします。</span></li><li><b>テストデータ全員をブラウザで判定し、sklearn の判定との一致率（100%）と最大確率の差を確認する ✔ 正解</b></li><li>係数の合計が同じかを見る<br><span class=cap>誤解：列の順序が違っても合計は同じです。</span></li></ol><p><b>解説</b> このページは12,666人全員を再計算し、sklearn と同じ判定かを示します。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><h3>講義のガイドライン</h3><div class="cols"><div class="card"><h3>1. 結論と根拠を分ける</h3><ul><li>結論（そのままでは不可）を先に、根拠3つ（オブジェクト形式・入力の前処理・評価用モデル）を後に。</li></ul></div><div class="card"><h3>2. 分布の違いを数字で</h3><ul><li>ルール欠落の実験（52.2% · 1.2% · 0.1%）を学生が自分で再現する。請求の割合の違いは3編の適合率につなげる。</li><li>請求率の違いは第3回のPPVにつなげる。</li></ul></div><div class="card"><h3>3. よくある誤解</h3><ul><li>「ロジスティックは係数を移すだけでよい」（X）</li><li>「ブラウザの計算は不正確」（X）：差は10⁻⁷程度</li><li>「サーバーAPIが常に最善」（X）：単一HTMLの条件に反する</li></ul></div><div class="card"><h3>4. 言葉を固定する</h3><ul><li>エンコーディング辞書 = カテゴリの番号札</li><li>基準カテゴリ = すべての列が0のときのカテゴリ</li></ul></div><div class="card"><h3>5. 限界</h3><ul><li>テストデータは同じ時期のデータです。時間による変化（ドリフト）は別途モニタリングが必要です。</li></ul></div><div class="card"><h3>6. 授業の進め方</h3><ul><li>50分：結論5 · 出すもの10 · ルールを切る実験15 · 個別の判定10 · 代案の討論10。</li></ul></div></div><h3>講義のセリフ</h3><div class="cols"><div class="card"><h3>結論</h3><p><span class="tagx">導入</span> 問題4の結論を先に：そのままでは不可。</p><p><span class="tagx">デモ</span> 係数58個だけを移すと、何が抜けるでしょうか？</p><p><span class="tagx">質問</span> 一緒に出すべき7つを言ってみてください。</p><p><span class="tagx">まとめ</span> モデル = ルール + 辞書 + 列の順序 + 標準化 + 係数 + 閾値。</p></div><div class="card"><h3>抜かすと</h3><p><span class="tagx">導入</span> 前処理のルールを1つずつ外してみます。</p><p><span class="tagx">デモ</span> 性別のルールを切ると、何%の判定が変わるでしょうか？</p><p><span class="tagx">質問</span> ルールをすべて入れたとき、sklearn と判定が違う人は何人ですか？</p><p><span class="tagx">まとめ</span> 静かに間違える。全員比較で検証する。</p></div><div class="card"><h3>代替案</h3><p><span class="tagx">導入</span> 配備方法4つを比べます。</p><p><span class="tagx">デモ</span>「単一HTML」の条件に反する代案は？</p><p><span class="tagx">質問</span> 推奨案の根拠は2つは？</p><p><span class="tagx">まとめ</span> ロジスティックの JSON（正確）＋必要ならルールの仕様書（説明）。</p></div></div></div></div></section><section class="part" id="a5"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">5</div><h2>まれな事象はどこにでもある<span class="en">まとめ型</span></h2><p><a href="5_similar_cases.html#author-sec">5編ページの教育者向け案内に戻る</a></p></div>
+<div class="body"><h3>確認問題（3問）</h3><div class="card"><h3>問題1</h3><p>Q1. 乳がん検診の感度86.9%、特異度88.9%なのに、再検査と判定された人のうち実際のがんは4.4%だけです。最大の理由は？</p><ol><li>医師の実力が足りないから<br><span class=cap>誤解：性能基準を満たした平均値です。問題は人ではなく基準率です。</span></li><li><b>検診対象のうちがん患者が非常に少ないから（基準率 約0.6%）✔ 正解</b></li><li>標本が小さいから<br><span class=cap>誤解：検診168万件超の大規模な研究です。</span></li></ol><p><b>解説</b> 健康な人99.4% × 偽陽性率11.1% が、がん患者0.6% × 86.9% よりずっと大きいです。当データの適合率5%も同じ理由です。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題2</h3><p>Q2. この課題の戦略として使えないものは？</p><ol><li>class_weight='balanced'<br><span class=cap>誤解：重みはデータを変えないので許可されます。</span></li><li>学習のCV確率で閾値を調整<br><span class=cap>誤解：課題が認める方法です。</span></li><li><b>SMOTE で請求の行を作り、50:50 に合わせる ✔ 正解</b></li></ol><p><b>解説</b> 課題のルールで、データ増強（SMOTE・オーバーサンプリング・合成・複製）は禁止です。事例の論文がサンプリングを使っていても、私たちは重みと閾値だけを使います。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><div class="card"><h3>問題3</h3><p>ディスク故障率（1.36%）は私たちの請求率（1.46%）と近い値です。警告ルールの感度が0.767、特異度が0.958のとき、警告のうち実際に故障しているのはおよそ？</p><ol><li><b>約20% ✔ 正解</b></li><li>約77%<br><span class=cap>誤解：77%は感度（故障のうち警告の割合）です。向きが逆です。</span></li><li>約96%<br><span class=cap>誤解：96%は特異度です。</span></li></ol><p><b>解説</b> 0.767×0.0136 ÷ (0.767×0.0136 + 0.042×0.9864) ≈ 0.20。上の電卓で「ディスク故障」ボタンを押して確かめてください。</p><p class="cap"><b>配点</b> 2点 · 正答＋理由を一文 = 2点、正答のみ = 1点、誤答でも核心の理由を述べれば1点</p></div><h3>講義のガイドライン</h3><div class="cols"><div class="card"><h3>1. 出典の確認</h3><ul><li>事例の数字は必ず原文（論文・公式ページ）で確認させる。</li><li>要約は自分の言葉で書き直させる。</li></ul></div><div class="card"><h3>2. 同じ点を構造で</h3><ul><li>基準率・見逃しの費用・誤検知の費用・正解率の罠の4つで比べる。</li></ul></div><div class="card"><h3>3. よくある誤解</h3><ul><li>「不正検知データは増強すれば解決する」（X）：この課題は増強禁止。実務もコストに敏感な学習・閾値・評価指標が先。</li><li>「感度・特異度が高ければ適合率も高い」（X）：基準率が低いと適合率は低い。</li></ul></div><div class="card"><h3>4. 言葉を固定する</h3><ul><li>基準率 = もとの割合</li><li>PPV = 選んだもののうち本物</li></ul></div><div class="card"><h3>5. 優先順位の根拠</h3><ul><li>各戦略に確認する指標を一つずつ付けさせる。</li></ul></div><div class="card"><h3>6. 授業の進め方</h3><ul><li>50分：事例を読む15 · PPV電卓10 · 同じ点の表10 · 優先順位の討論15。</li></ul></div></div><h3>講義のセリフ</h3><div class="cols"><div class="card"><h3>事例</h3><p><span class="tagx">導入</span> 他産業のまれな事象の検知事例を見ます。</p><p><span class="tagx">デモ</span> クレジットカード不正の陽性の割合は、このデータより高いでしょうか、低いでしょうか？</p><p><span class="tagx">質問</span> 事例ごとの出典はどこですか？</p><p><span class="tagx">まとめ</span> 出典を直接開いて数字を確かめる。</p></div><div class="card"><h3>同じ構造</h3><p><span class="tagx">導入</span> 基準率・感度・特異度から適合率を計算します。</p><p><span class="tagx">デモ</span> 基準率が0.17%のとき、感度80%・特異度95%で適合率は？</p><p><span class="tagx">質問</span> このデータの適合率と比べると？</p><p><span class="tagx">まとめ</span> まれなほど適合率は低い：構造の問題。</p></div><div class="card"><h3>優先順位</h3><p><span class="tagx">導入</span> この課題に適用する解決戦略を3つ選びます。</p><p><span class="tagx">デモ</span> 3つのうち最初にやるべきことは？</p><p><span class="tagx">質問</span> 各戦略を確認する指標は？</p><p><span class="tagx">まとめ</span> コストに敏感な学習・誠実な評価・配備の検証。</p></div></div></div></div></section><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物学的対応、主張、未解決の問いを一か所にまとめました。検索し、項目を押して隣接関係を見たり、「説明を見る」で本文に戻ったりできます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典付きのファイルとしてダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "answers", "nodes": [{"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "ja": "正解率"}, "page": "answers", "anchor": "#a1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다.", "ja": "当たった割合。不均衡なデータでは見誤りやすい。"}}, {"id": "lab:metric/precision", "type": "Metric", "label": {"ko": "정밀도", "en": "Precision", "ja": "適合率"}, "page": "answers", "anchor": "#a3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "불량이라 한 것 중 진짜 불량의 비율.", "ja": "不良と判定したもののうち、本当に不良だった割合。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "answers", "anchor": "#a1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/base-rate", "type": "Concept", "label": {"ko": "기저율", "en": "base rate", "ja": "基準率"}, "page": "answers", "anchor": "#a3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "crime"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "증거를 보기 전, 모집단에서 그 사건이 일어나는 비율.", "ja": "証拠を見る前に、母集団でその事象が起きる割合。"}}, {"id": "lab:concept/coefficient", "type": "Concept", "label": {"ko": "계수 (가중치)", "en": "coefficient (weight)", "ja": "係数（重み）"}, "page": "answers", "anchor": "#a4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습으로 정해지는 숫자. ①층위.", "ja": "学習で決まる数値。①階層。"}}, {"id": "lab:metric/recall", "type": "Metric", "label": {"ko": "재현율", "en": "Recall", "ja": "再現率"}, "page": "answers", "anchor": "#a1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실제 불량 중 잡은 비율.", "ja": "実際の不良のうち、捕まえられた割合。"}}, {"id": "lab:concept/sensitivity", "type": "Concept", "label": {"ko": "민감도", "en": "sensitivity", "ja": "感度"}, "page": "answers", "anchor": "#a5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "ai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실제 있는 경우를 양성으로 잡아내는 비율. TP ÷ (TP+FN)", "ja": "実際に該当する場合を陽性として捉えられる割合。TP ÷ (TP+FN)"}}, {"id": "lab:method/standardization", "type": "Method", "label": {"ko": "표준화", "en": "standardization", "ja": "標準化"}, "page": "answers", "anchor": "#a4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "특징마다 평균을 빼고 표준편차로 나눠 같은 눈금으로 맞추는 일.", "ja": "特徴ごとに平均を引き、標準偏差で割って、同じ目盛りに揃えること。"}}, {"id": "lab:concept/confidence-interval", "type": "Concept", "label": {"ko": "신뢰구간", "en": "confidence interval", "ja": "信頼区間"}, "page": "answers", "anchor": "#a3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "같은 방법으로 반복하면 그중 약 95%가 참값을 포함하는 구간(빈도주의). \"이 구간에 참값이 있을 확률 95%\"로 읽지 않음.", "ja": "同じ方法を繰り返すと、そのうち約95%が真の値を含む区間（頻度主義）。「この区間に真の値がある確率95%」とは読まない。"}}, {"id": "lab:concept/accuracy-paradox", "type": "Concept", "label": {"ko": "정확도의 함정", "en": "Accuracy paradox", "ja": "正解率の落とし穴"}, "page": "answers", "anchor": "#a1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다", "ja": "陽性がまれだと、すべて陰性と答えても正解率が高く出てしまい、正解率だけではモデルを選べない"}}, {"id": "lab:concept/cross-validation", "type": "Method", "label": {"ko": "교차검증", "en": "Cross-validation", "ja": "交差検証"}, "page": "answers", "anchor": "#a1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다섯 조각으로 다섯 번 재기", "ja": "5つに分けて5回測る"}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "ja": "正解率・損失の指標"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/precision-recall", "type": "Topic", "label": {"ko": "정밀도·재현율", "en": "Precision and recall", "ja": "適合率・再現率"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/bayes-theorem", "type": "Topic", "label": {"ko": "베이즈 정리", "en": "Bayes' theorem", "ja": "ベイズの定理"}, "page": "answers", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/feature-engineering", "type": "Topic", "label": {"ko": "특징 공학", "en": "Feature engineering", "ja": "特徴量エンジニアリング"}, "page": "answers", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/confidence-interval", "type": "Topic", "label": {"ko": "신뢰구간", "en": "Confidence interval", "ja": "信頼区間"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/cross-validation", "type": "Topic", "label": {"ko": "교차검증", "en": "Cross-validation", "ja": "交差検証"}, "page": "answers", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#a1", "confidence": "medium"}, {"s": "lab:metric/precision", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#a3", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#a1", "confidence": "medium"}, {"s": "lab:concept/base-rate", "p": "lab:broader", "o": "lab:topic/bayes-theorem", "anchor": "#a3", "confidence": "medium"}, {"s": "lab:metric/recall", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#a1", "confidence": "medium"}, {"s": "lab:concept/sensitivity", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#a5", "confidence": "medium"}, {"s": "lab:method/standardization", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#a4", "confidence": "medium"}, {"s": "lab:concept/confidence-interval", "p": "lab:broader", "o": "lab:topic/confidence-interval", "anchor": "#a3", "confidence": "medium"}, {"s": "lab:concept/accuracy-paradox", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#a1", "confidence": "medium"}, {"s": "lab:concept/cross-validation", "p": "lab:broader", "o": "lab:topic/cross-validation", "anchor": "#a1", "confidence": "medium"}, {"s": "lab:metric/recall", "p": "lab:contrastsWith", "o": "lab:metric/precision", "anchor": "#a1", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:metric/precision", "p": "lab:contrastsWith", "o": "lab:metric/recall", "anchor": "#a3", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/coefficient", "p": "lab:prerequisiteOf", "o": "lab:concept/sensitivity", "anchor": "#a4", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"교육자용 정답 | 인슈어테크 #2 실전","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전","schema:about":[{"@id":"lab:metric/accuracy"},{"@id":"lab:metric/precision"},{"@id":"lab:concept/training-development"},{"@id":"lab:concept/base-rate"},{"@id":"lab:concept/coefficient"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a1","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:metric/precision","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정밀도","@language":"ko"},{"@value":"Precision","@language":"en"}],"skos:definition":[{"@value":"불량이라 한 것 중 진짜 불량의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}],"lab:contrastsWith":[{"@id":"lab:metric/recall"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a1","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:concept/base-rate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기저율","@language":"ko"},{"@value":"base rate","@language":"en"}],"skos:definition":[{"@value":"증거를 보기 전, 모집단에서 그 사건이 일어나는 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3","lab:broader":[{"@id":"lab:topic/bayes-theorem"}],"skos:broader":[{"@id":"lab:topic/bayes-theorem"}]},{"@id":"lab:concept/coefficient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"계수 (가중치)","@language":"ko"},{"@value":"coefficient (weight)","@language":"en"}],"skos:definition":[{"@value":"학습으로 정해지는 숫자. ①층위.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a4","lab:prerequisiteOf":[{"@id":"lab:concept/sensitivity"}]},{"@id":"lab:metric/recall","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"재현율","@language":"ko"},{"@value":"Recall","@language":"en"}],"skos:definition":[{"@value":"실제 불량 중 잡은 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a1","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}],"lab:contrastsWith":[{"@id":"lab:metric/precision"}]},{"@id":"lab:concept/sensitivity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"민감도","@language":"ko"},{"@value":"sensitivity","@language":"en"}],"skos:definition":[{"@value":"실제 있는 경우를 양성으로 잡아내는 비율. TP ÷ (TP+FN)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a5","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}]},{"@id":"lab:method/standardization","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"표준화","@language":"ko"},{"@value":"standardization","@language":"en"}],"skos:definition":[{"@value":"특징마다 평균을 빼고 표준편차로 나눠 같은 눈금으로 맞추는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a4","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}]},{"@id":"lab:concept/confidence-interval","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"신뢰구간","@language":"ko"},{"@value":"confidence interval","@language":"en"}],"skos:definition":[{"@value":"같은 방법으로 반복하면 그중 약 95%가 참값을 포함하는 구간(빈도주의). \"이 구간에 참값이 있을 확률 95%\"로 읽지 않음.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3","lab:broader":[{"@id":"lab:topic/confidence-interval"}],"skos:broader":[{"@id":"lab:topic/confidence-interval"}]},{"@id":"lab:concept/accuracy-paradox","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정확도의 함정","@language":"ko"},{"@value":"Accuracy paradox","@language":"en"}],"skos:definition":[{"@value":"양성이 드물면 모두 음성이라고 해도 정확도가 높게 나와, 정확도만으로는 모델을 고를 수 없다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a1","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/cross-validation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"skos:definition":[{"@value":"다섯 조각으로 다섯 번 재기","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#a1","lab:broader":[{"@id":"lab:topic/cross-validation"}],"skos:broader":[{"@id":"lab:topic/cross-validation"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/precision-recall","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정밀도·재현율","@language":"ko"},{"@value":"Precision and recall","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/bayes-theorem","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"베이즈 정리","@language":"ko"},{"@value":"Bayes' theorem","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/feature-engineering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"특징 공학","@language":"ko"},{"@value":"Feature engineering","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/confidence-interval","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"신뢰구간","@language":"ko"},{"@value":"Confidence interval","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/cross-validation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "教育者用の正解 | インシュアテック #2 実践", "number": "07", "series": "AI(人工知能) x ビジネス #1 インシュアテック_02_分類モデル_実践", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/accuracy", "lab:metric/precision", "lab:concept/training-development", "lab:concept/base-rate", "lab:concept/coefficient"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_classification_model_02/answers.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "アン・サンソン（2026）。教育者用の正解 | インシュアテック #2 実践。AI（人工知能）× ビジネス #1 インシュアテック_02_分類モデル実践、v1.1。", "title_ko": "교육자용 정답 | 인슈어테크 #2 실전", "series_ko": "AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전", "suggestedCitation_ko": "안상선 (2026). 교육자용 정답 | 인슈어테크 #2 실전. AI(인공지능) x 비즈니스 #1 인슈어테크_02_분류모델_실전, v1.1.", "language": ["ja"], "translationOf": "answers.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p>AI（人工知能）× ビジネス #1 インシュアテック_02_分類モデル実践 · 教育者用の正解 · 文 · アン・サンソン（M-Robo 代表）</p><p><b>注意：</b>教育用の例であり、保険加入・保険料・保険金支払いについての助言ではありません。実際の保険審査と保険料算定は監督規則と数理基準に従います。特定の集団に不利になる特性（例：性別・年齢）の使用は禁止または制限される場合があります。</p><p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a></p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-02/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>正解です。</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>もう一度考えてみてください。</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='コピーしました';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='直接選択してコピーしてください'})}catch(e){btn.textContent='直接選択してコピーしてください'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# 共通コードのダウンロード (Colab)','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+// ---------- 혼동행렬 ----------
+function cmHTML(m){return `<div></div><div class="h">判定：請求なし</div><div class="h">判定：請求リスク</div>\n <div class="h rh">実際は未請求</div><div class="c ok"><b>${nf(m.tn)}</b><span>正常通過</span></div><div class="c"><b>${nf(m.fp)}</b><span>追加審査（誤検出）</span></div>\n <div class="h rh">実際は請求</div><div class="c bad"><b>${nf(m.fn)}</b><span>⚠ 見逃した請求</span></div><div class="c ok"><b>${nf(m.tp)}</b><span>見つけた請求</span></div>`}
+
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
